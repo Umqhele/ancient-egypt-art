@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ancient Egyptian Art</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Michroma&family=Montserrat:wght@300;400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-color: #032120;
+        --gold: #d6a71d;
+        --gold-subtle: #c4a24f;
+        --teal: #0a5959;
+        --btn-teal: #086061;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body,
+      html {
+        width: 100%;
+        height: 100%;
+        background-color: var(--bg-color);
+        font-family: "Montserrat", sans-serif;
+        overflow: hidden;
+        color: var(--gold-subtle);
+      }
+
+      /* --- Hieroglyph Decorative Borders --- */
+      .border-bottom,
+      .border-right {
+        position: absolute;
+        color: var(--gold);
+        opacity: 0.7;
+        user-select: none;
+        z-index: 20;
+        overflow: hidden;
+        white-space: nowrap;
+      }
+
+      .border-bottom {
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 50px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 22px;
+        padding: 0 10px;
+      }
+
+      .border-right {
+        right: 0;
+        top: 0;
+        width: 50px;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-around;
+        align-items: center;
+        font-size: 22px;
+        padding: 10px 0;
+      }
+
+      /* --- Main Content Layout --- */
+      .hero-container {
+        position: relative;
+        width: 100%;
+        height: 100vh;
+        padding: 8% 8% 80px 8%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        z-index: 10;
+      }
+
+      .content-box {
+        max-width: 580px;
+      }
+
+      /* 1. REVEAL ANIMATION FOR TITLE */
+      h1 {
+        font-family: "Radina.otf", sans-serif;
+        font-size: 3.8rem;
+        color: var(--gold);
+        line-height: 1.1;
+        margin-bottom: 25px;
+        letter-spacing: 1px;
+      }
+
+      .line-wrapper {
+        overflow: hidden;
+        display: block;
+      }
+
+      .line-reveal {
+        display: block;
+        transform: translateY(100%);
+        animation: textReveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      .line-reveal-delay {
+        animation-delay: 0.4s;
+      }
+
+      @keyframes textReveal {
+        0% {
+          transform: translateY(100%);
+        }
+        100% {
+          transform: translateY(0%);
+        }
+      }
+
+      p {
+        font-size: 1.05rem;
+        line-height: 1.6;
+        margin-bottom: 40px;
+        color: var(--gold-subtle);
+        opacity: 0;
+        animation: fadeIn 1s ease forwards 0.8s;
+      }
+
+      @keyframes fadeIn {
+        to {
+          opacity: 1;
+        }
+      }
+
+      /* 3. BUTTON HOVER EFFECT */
+      .btn-container {
+        position: relative;
+        display: inline-block;
+      }
+
+      .btn-shadow {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        width: 100%;
+        height: 100%;
+        background-color: var(--gold);
+        z-index: 1;
+        transition: all 0.3s ease;
+      }
+
+      .discover-btn {
+        position: relative;
+        z-index: 2;
+        display: inline-block;
+        background-color: var(--btn-teal);
+        color: var(--gold);
+        font-family: "Montserrat", sans-serif;
+        font-weight: 600;
+        font-size: 1rem;
+        padding: 16px 32px;
+        text-decoration: none;
+        border: none;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      /* Hover Interaction */
+      .btn-container:hover .discover-btn {
+        transform: translate(4px, 4px);
+        background-color: #0a7375;
+        color: #ffffff;
+      }
+
+      .btn-container:hover .btn-shadow {
+        transform: translate(-3px, -3px);
+        background-color: #f1c438;
+      }
+
+      /* --- GRAPHICS: PYRAMIDS & SUN --- */
+      .graphics-wrapper {
+        position: absolute;
+        bottom: 100px;
+        right: 50px;
+        width: 50vw;
+        max-width: 650px;
+        height: 380px;
+        pointer-events: none;
+        z-index: 5;
+      }
+
+      /* 2. CONTINUOUS SUN MOVEMENT ANIMATION */
+      .sun {
+        position: absolute;
+        top: 10px;
+        right: 60px;
+        width: 120px;
+        height: 120px;
+        background-color: #a88932;
+        border-radius: 50%;
+        box-shadow: 0 0 35px rgba(168, 137, 50, 0.4);
+        animation: sunPulseAndFloat 5s ease-in-out infinite;
+        z-index: 1;
+      }
+
+      @keyframes sunPulseAndFloat {
+        0%,
+        100% {
+          transform: translateY(0px) scale(1);
+          box-shadow: 0 0 35px rgba(168, 137, 50, 0.4);
+        }
+        50% {
+          transform: translateY(-18px) scale(1.05);
+          box-shadow: 0 0 50px rgba(214, 167, 29, 0.6);
+        }
+      }
+
+      /* SVG Pyramids (Both peaks visible and connected) */
+      .pyramids-svg {
+        position: absolute;
+        bottom: 100px;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 2;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Hieroglyphic Borders -->
+    <div class="border-bottom"></div>
+    <div class="border-right"></div>
+
+    <!-- Main Content -->
+    <main class="hero-container">
+      <div class="content-box">
+        <h1>
+          <span class="line-wrapper">
+            <span class="line-reveal">Ancient Egyptian</span>
+          </span>
+          <span class="line-wrapper">
+            <span class="line-reveal line-reveal-delay">Art</span>
+          </span>
+        </h1>
+
+        <p>
+          Ancient Egyptian Art showcases the creativity and beliefs of one of
+          history's greatest civilizations. Its distinctive style, symbolism,
+          and craftsmanship continue to inspire artists and historians today.
+        </p>
+
+        <!-- Button with Link -->
+        <div class="btn-container">
+          <div class="btn-shadow"></div>
+          <!-- ADD YOUR LINK BELOW IN THE href ATTRIBUTE -->
+          <a href="collection.html" class="discover-btn">Discover More</a>
+        </div>
+      </div>
+    </main>
+
+    <!-- Graphics Area -->
+    <div class="graphics-wrapper">
+      <!-- Sun -->
+      <div class="sun"></div>
+
+      <!-- Pyramids SVG: Left Taller Pyramid + Right Shorter Pyramid -->
+      <svg
+        class="pyramids-svg"
+        viewBox="0 0 600 350"
+        preserveAspectRatio="none"
+      >
+        <!-- Left Taller Pyramid -->
+        <polygon points="20,350 250,50 420,350" fill="#0a5959" />
+        <!-- Right Shorter Pyramid -->
+        <polygon points="230,350 420,130 580,350" fill="#0a5959" />
+      </svg>
+    </div>
+  </body>
+</html>

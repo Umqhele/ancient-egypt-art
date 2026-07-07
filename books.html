@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Poster & Book - Ancient Egyptian Art</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Michroma&family=Montserrat:wght@300;400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-color: #042121;
+        --gold: #b2912d;
+        --teal: #085a5a;
+        --text-light: #d1d1d1;
+      }
+
+      body,
+      html {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        background-color: var(--bg-color);
+        font-family: "Montserrat", sans-serif;
+        color: var(--text-light);
+        overflow-x: hidden;
+      }
+
+      /* --- Top Navigation Bar --- */
+      header {
+        display: flex;
+        align-items: center;
+        padding: 40px 5%;
+        position: relative;
+      }
+
+      .btn-wrapper {
+        position: relative;
+        display: inline-block;
+      }
+
+      .btn-bg {
+        position: absolute;
+        top: 6px;
+        left: 6px;
+        width: 100%;
+        height: 100%;
+        background-color: var(--gold);
+        z-index: 1;
+        transition: 0.3s;
+      }
+
+      .back-btn {
+        position: relative;
+        z-index: 2;
+        background-color: var(--teal);
+        color: #b2912d;
+        padding: 8px 30px;
+        text-decoration: none;
+        display: inline-block;
+        font-family: "Radina.otf", sans-serif;
+        font-size: 0.9rem;
+        transition: 0.3s;
+        border: none;
+        cursor: pointer;
+      }
+
+      .btn-wrapper:hover .back-btn {
+        transform: translate(3px, 3px);
+      }
+      .btn-wrapper:hover .btn-bg {
+        transform: translate(-2px, -2px);
+      }
+
+      /* --- Page Title Tab (Center-ish) --- */
+      .title-tab {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden; /* For reveal animation */
+      }
+
+      .tab-bg {
+        position: absolute;
+        bottom: -5px;
+        right: -5px;
+        width: 100%;
+        height: 100%;
+        background-color: var(--gold);
+        z-index: 1;
+      }
+
+      .tab-content {
+        position: relative;
+        z-index: 2;
+        background-color: var(--teal);
+        padding: 10px 40px;
+        font-family: "Radina.otf    ", sans-serif;
+        color: var(--gold);
+        font-size: 1.2rem;
+        border: none;
+      }
+
+      /* Reveal Animation for Title */
+      .reveal-text {
+        display: block;
+        transform: translateY(100%);
+        animation: revealUp 1s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+      }
+
+      @keyframes revealUp {
+        to {
+          transform: translateY(0);
+        }
+      }
+
+      /* --- Showcase Layout --- */
+      .showcase-container {
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        padding: 50px 10%;
+        gap: 40px;
+        min-height: 70vh;
+      }
+
+      .media-item {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        transition: transform 0.5s ease;
+      }
+
+      /* Subtle hover effect for images */
+      .media-item:hover {
+        transform: scale(1.02);
+      }
+
+      .media-item img {
+        max-width: 100%;
+        height: auto;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        border: 1px solid rgba(178, 145, 45, 0.3);
+      }
+
+      .poster-img {
+        max-width: 400px !important;
+      }
+
+      .book-img {
+        max-width: 500px !important;
+      }
+
+      /* Mobile responsiveness */
+      @media (max-width: 900px) {
+        .showcase-container {
+          flex-direction: column;
+          padding-top: 100px;
+        }
+        .title-tab {
+          position: relative;
+          left: 0;
+          transform: none;
+          margin: 20px auto;
+        }
+        header {
+          flex-direction: column;
+          gap: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <!-- Back Button -->
+      <div class="btn-wrapper">
+        <div class="btn-bg"></div>
+        <a href="collection.html" class="back-btn">Back</a>
+      </div>
+
+      <!-- Animated Title Tab -->
+      <div class="title-tab">
+        <div class="tab-bg"></div>
+        <div class="tab-content">
+          <span class="reveal-text">Poster & Book</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="showcase-container">
+      <!-- Left: The Poster -->
+      <div class="media-item">
+        <a href="posters.html">
+          <!-- ADD LINK HERE: Replace 'poster_image.png' with your file -->
+          <img
+            src="Artboard 9.png"
+            alt="Encyclopedia Poster"
+            class="poster-img"
+          />
+        </a>
+      </div>
+
+      <!-- Right: The Book Cover -->
+      <div class="media-item">
+        <a href="launch.html">
+          <!-- ADD LINK HERE: Replace 'book_cover.png' with your file -->
+        <img
+          src="Asset 1@300x.png"
+          alt="Encyclopedia Book Cover"
+          class="book-img"
+        />
+      </div>
+    </main>
+
+    <script>
+      console.log("Poster & Book Page Loaded");
+    </script>
+  </body>
+</html>

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Throne Room</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Michroma&family=Montserrat:wght@300&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-color: #042121;
+        --gold: #b2912d;
+        --teal: #085a5a;
+        --fire-orange: #ff6a00;
+        --fire-yellow: #ffcc00;
+      }
+
+      body,
+      html {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        background-color: var(--bg-color);
+        font-family: "Montserrat", sans-serif;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* --- Navigation / Back Button --- */
+      nav {
+        padding: 30px 50px;
+        z-index: 100;
+      }
+
+      .btn-wrapper {
+        position: relative;
+        display: inline-block;
+      }
+
+      .btn-bg {
+        position: absolute;
+        top: 6px;
+        left: 6px;
+        width: 100%;
+        height: 100%;
+        background-color: var(--gold);
+        z-index: 1;
+        transition: 0.3s;
+      }
+
+      .back-btn {
+        position: relative;
+        z-index: 2;
+        background-color: var(--teal);
+        color: #b2912d;
+        padding: 8px 30px;
+        text-decoration: none;
+        display: inline-block;
+        font-family: "Radina.otf", sans-serif;
+        font-size: 0.9rem;
+        transition: 0.3s;
+        border: none;
+        cursor: pointer;
+      }
+
+      .btn-wrapper:hover .back-btn {
+        transform: translate(3px, 3px);
+      }
+      .btn-wrapper:hover .btn-bg {
+        transform: translate(-2px, -2px);
+      }
+
+      /* --- Title Reveal Animation --- */
+      .header-container {
+        text-align: center;
+        overflow: hidden;
+        margin-bottom: 10px;
+      }
+
+      h1 {
+        font-family: "Radina.otf", sans-serif;
+        color: var(--gold);
+        font-size: 2rem;
+        margin: 0;
+        transform: translateY(100%);
+        animation: reveal 1s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+      }
+
+      @keyframes reveal {
+        to {
+          transform: translateY(0);
+        }
+      }
+
+      /* --- Throne Room Scene --- */
+      .scene-container {
+        position: relative;
+        flex-grow: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+      }
+
+      .throne-image-wrapper {
+        position: relative;
+        max-width: 90%;
+        max-height: 80vh;
+        box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+        border: 2px solid var(--gold);
+      }
+
+      .throne-image-wrapper img {
+        display: block;
+        width: 100%;
+        height: auto;
+        max-height: 80vh;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="btn-wrapper">
+        <div class="btn-bg"></div>
+        <a href="collection.html" class="back-btn">Back</a>
+      </div>
+    </nav>
+
+    <div class="header-container">
+      <h1>Throne Room</h1>
+    </div>
+
+    <div class="scene-container">
+      <div class="throne-image-wrapper">
+        <!-- Replace 'throne_room.png' with your actual image file name -->
+        <img src="Final Throne Room.png" alt="Ancient Egyptian Throne Room" />
+
+        <!-- Animated Glow for the Central Medallion (The Sun) -->
+        <div class="sun-glow"></div>
+
+        <!-- Animated Flames placed over the torches -->
+        <div class="fire fire-1"></div>
+        <div class="fire fire-2"></div>
+        <div class="fire fire-3"></div>
+        <div class="fire fire-4"></div>
+      </div>
+    </div>
+
+    <script>
+      console.log("Throne Room Scene Loaded");
+    </script>
+  </body>
+</html>

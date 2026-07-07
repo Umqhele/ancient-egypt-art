@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ramses II - Biography</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Radina.otf&family=Montserrat:wght@300;400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-color: #042121;
+        --gold: #b2912d;
+        --teal: #085a5a;
+        --text-light: #b2912d; /* Matching the gold text in your design */
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: var(--bg-color);
+        font-family: "Montserrat", sans-serif;
+        color: var(--text-light);
+        line-height: 1.5;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      /* --- Navigation / Back Button --- */
+      nav {
+        width: 90%;
+        padding: 40px 0;
+        display: flex;
+        justify-content: flex-start;
+      }
+
+      .btn-wrapper {
+        position: relative;
+        display: inline-block;
+      }
+
+      .btn-bg {
+        position: absolute;
+        top: 6px;
+        left: 6px;
+        width: 100%;
+        height: 100%;
+        background-color: var(--gold);
+        z-index: 1;
+        transition: 0.3s;
+      }
+
+      .back-btn {
+        position: relative;
+        z-index: 2;
+        background-color: var(--teal);
+        color: var(--gold);
+        padding: 8px 35px;
+        text-decoration: none;
+        display: inline-block;
+        font-size: 0.9rem;
+        font-weight: bold;
+        transition: 0.3s;
+        border: none;
+        cursor: pointer;
+      }
+
+      /* Hover Effect */
+      .btn-wrapper:hover .back-btn {
+        transform: translate(3px, 3px);
+      }
+      .btn-wrapper:hover .btn-bg {
+        transform: translate(-2px, -2px);
+      }
+
+      /* --- Layout Grid --- */
+      .content-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 50px;
+        width: 90%;
+        max-width: 1400px;
+        margin-bottom: 50px;
+      }
+
+      .column {
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* --- Image Styling --- */
+      .portrait {
+        width: 100%;
+        max-width: 300px;
+        margin-bottom: 30px;
+        align-self: center;
+      }
+
+      /* --- Quote / Large Text Reveal --- */
+      .quote-container {
+        position: relative;
+        margin-bottom: 40px;
+        overflow: hidden; /* For reveal animation */
+      }
+
+      .quotation-mark {
+        font-family: "Radina.otf";
+        font-size: 80px;
+        color: var(--gold);
+        line-height: 0;
+        display: block;
+      }
+
+      .quote-text {
+        font-family: "Radina.otf";
+        font-size: 2.8rem;
+        line-height: 1.1;
+        color: var(--gold);
+        display: block;
+        transform: translateY(110%);
+        animation: revealQuote 1.2s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+      }
+
+      @keyframes revealQuote {
+        to {
+          transform: translateY(0);
+        }
+      }
+
+      .mark-bottom {
+        text-align: right;
+        margin-top: 10px;
+      }
+
+      /* --- Typography --- */
+      p {
+        font-size: 0.95rem;
+        text-align: justify;
+        margin-bottom: 20px;
+        opacity: 0;
+        animation: fadeIn 1s ease forwards 0.8s;
+      }
+
+      @keyframes fadeIn {
+        to {
+          opacity: 1;
+        }
+      }
+
+      /* Tablet/Mobile responsiveness */
+      @media (max-width: 900px) {
+        .content-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="btn-wrapper">
+        <div class="btn-bg"></div>
+        <!-- Link back to the Gallery page -->
+        <a href="collection.html" class="back-btn">Back</a>
+      </div>
+    </nav>
+
+    <main class="content-grid">
+      <!-- Column 1: Image and Bio Start -->
+      <div class="column">
+        <img src="character.svg" alt="Ramses II" class="portrait" />
+        <p>
+          Ramses II, also known as Ramses the Great, is famous for his legendary
+          66-year reign (approx. 1279–1213 BCE), his massive architectural and
+          monumental legacy, and his formidable military and diplomatic
+          leadership, including signing history's first major peace treaty.
+          During his reign Seti gave the crown prince Ramses, the future Ramses
+          II, a special status as regent. Seti provided him with a kingly
+          household and harem, and the young prince accompanied his father on
+          his campaigns, so that when he came to sole rule he already had
+          experience of kingship and of war. He ranked as a captain of the army
+          while still only 10 years old.Among the more than 100-plus offspring
+          of Ramses II, Prince Khaemwaset truly stands apart. He held the
+          prestigious post of high priest of Ptah, the patron god of Memphis.
+          Bas-reliefs depict him in his important duty of tending the tomb of
+          Ptah’s sacred Apis bulls in the underground complex known as the
+          Serapeum.
+        </p>
+      </div>
+
+      <!-- Column 2: Large Quote and Bio Continued -->
+      <div class="column">
+        <div class="quote-container">
+          <span class="quotation-mark">“</span>
+          <span class="quote-text"
+            >The defining pillars of his historic reputation</span
+          >
+          <span class="quotation-mark mark-bottom">”</span>
+        </div>
+        <p>
+          It seems that, apart from his extensive building activities and his
+          famous residence city, Ramses' reputation as a great king in the eyes
+          of his subjects rested largely on his fame as a soldier. When
+          14-year-old Ramses II ascended the throne, the Hittites saw an
+          opportunity to test the young king and his empire's northern border.
+          They invaded and took over the important trading town of Kadesh in
+          modern-day Syria. Ramses II led a military campaign to recapture
+          Kadesh, but he was duped by spies into thinking the Hittites were far
+          from the Egyptian camp. It is noteworthy that Ramses was designated as
+          successor at an unusually young age, as if to ensure that he would in
+          fact succeed to the throne. He ranked as a captain of the army while
+          still only 10 years old; at that age his rank must surely have been
+          honorific, though he may well have been receiving military training.
+          Ramses II also elevated several of his daughters to Great Royal Wife
+          status.A millennium after his death, he was revered as a scholar and
+          featured in a series of stories about his accomplishments. Merneptah
+          rose to the throne after Ramses II’s death in 1213 BC at nearly 60
+          years old. While his father earned a reputation for his military
+          prowess, Merneptah is best known for his defense of Egypt from
+          opposing forces. Among his many victories is an attack by Libyans and
+          “Sea Peoples” in 1209 B.C. To commemorate these battles, he
+          commissioned the Merneptah Stele.
+        </p>
+      </div>
+
+      <!-- Column 3: Full Column Text -->
+      <div class="column">
+        <p>
+          Ramses II, also known as Ramses the Great, is famous for his legendary
+          66-year reign (approx. 1279–1213 BCE), his massive architectural and
+          monumental legacy, and his formidable military and diplomatic
+          leadership, including signing history's first major peace treaty.
+          During his reign Seti gave the crown prince Ramses, the future Ramses
+          II, a special status as regent. Seti provided him with a kingly
+          household and harem, and the young prince accompanied his father on
+          his campaigns, so that when he came to sole rule he already had
+          experience of kingship and of war.Ramses II became the Pharaoh of
+          Egypt in 1279 BCE. He ascended to the throne as the third pharaoh of
+          the Nineteenth Dynasty during the New Kingdom period. Ramses II's
+          accession followed the reign of his father, Seti I, and he continued
+          his dynasty's rule over Egypt for an impressive period of 66 years
+          until his death in 1213 BCE. Ramses II's long reign allowed him to
+          implement significant political, military, and cultural changes in
+          Egypt. He undertook extensive construction projects, engaged in
+          military campaigns, and left a lasting impact on the country's history
+          and architecture. Ramses II is often regarded as one of ancient
+          Egypt's most powerful and influential pharaohs.According to the
+          biblical narrative, Ramses II and Moses are not directly related. In
+          the Book of Exodus, Moses is described as an Israelite who was chosen
+          by God to lead the Israelites out of slavery in Egypt. Ramses II is
+          often associated with the pharaoh of the Exodus, who is not named in
+          the Bible. The association between Ramses II and the Exodus story
+          arises from the mention of the city of Ramses (Pi-Ramesses) in the
+          biblical text as one of the places where the Israelites were enslaved.
+        </p>
+        <p></p>
+      </div>
+    </main>
+  </body>
+</html>
